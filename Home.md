@@ -27,7 +27,7 @@ Ubuntu 下的安装可以看看这个https://github.com/ACBingo/ss-panel-v3-mod/
 4.然后可以看到，安装好了。
 5.添加一个虚拟主机，同时创建数据库。
 
-lnmp vhost add
+    lnmp vhost add
 进行接下来的设置
 6.然后，来对 nginx 进行一些细节化配置。
 
@@ -35,27 +35,27 @@ lnmp vhost add
 
 然后添加下面这一段到 server
 
-location / {
-                        try_files $uri $uri/ /index.php$is_args$args;
-                }
+    location / {
+        try_files $uri $uri/ /index.php$is_args$args;
+    }
 同时，root那一行改为
 
-root /home/wwwroot/ss.panel/public;
+    root /home/wwwroot/ss.panel/public;
 然后就是下载程序代码。
-cd /home/wwwroot/ss.panel
-yum install git -y
-git clone https://github.com/glzjin/ss-panel-v3-mod.git tmp -b new_master && mv tmp/.git . && rm -rf tmp && git reset --hard
-chown -R root:root *
-chmod -R 777 *
-chown -R www:www storage
+    cd /home/wwwroot/ss.panel
+    yum install git -y
+    git clone https://github.com/glzjin/ss-panel-v3-mod.git tmp -b new_master && mv tmp/.git . && rm -rf tmp && git reset --hard  
+    chown -R root:root *  
+    chmod -R 777 *  
+    chown -R www:www storage  
 修改完了之后，到网站目录下进行一些修改。
-cd /home/wwwroot/ss.panel/
-chattr -i .user.ini
-mv .user.ini public
-cd public
-chattr +i .user.ini
+    cd /home/wwwroot/ss.panel/  
+    chattr -i .user.ini  
+    mv .user.ini public  
+    cd public  
+    chattr +i .user.ini  
 OK，重启一下 nginx
-service nginx restart
+    service nginx restart  
 好，这个暂时到这里，我们待会再回来进行配置。
 7.这一步现在已经不需要。
 
@@ -71,7 +71,7 @@ cd
 先添加，创建一个数据库，并且添加一个用户。
 然后解压，导入下面这个文件。
 
-https://github.com/glzjin/Radius-install/raw/master/all.sql
+    https://github.com/glzjin/Radius-install/raw/master/all.sql
 OK，然后我们再对这个数据库创建一个用户，用于 ss-panel 通讯。
 这下面才是 ss-panel 的
 
@@ -81,47 +81,40 @@ OK，然后我们再对这个数据库创建一个用户，用于 ss-panel 通�
 
 11.不使用VPN的话，可以不进行这一步了，回到 SSH，继续设置 Radius 。
 
-nano /etc/raddb/sql.conf
+    vim /etc/raddb/sql.conf
 配置login（用户名），password（密码），radius_db（数据库名）等字段
 找到readclients一行，设为yes并去掉注释符号#
 
 然后下面是几个文件的覆盖
-wget https://github.com/glzjin/Radius-install/raw/master/radiusd.conf -O /etc/raddb/radiusd.conf
-
-wget https://github.com/glzjin/Radius-install/raw/master/default -O /etc/raddb/sites-enabled/default
-
-wget https://github.com/glzjin/Radius-install/raw/master/dialup.conf -O /etc/raddb/sql/mysql/dialup.conf
-
-wget https://github.com/glzjin/Radius-install/raw/master/dictionary -O /etc/raddb/dictionary
-
-wget https://github.com/glzjin/Radius-install/raw/master/counter.conf -O /etc/raddb/sql/mysql/counter.conf
+    wget https://github.com/glzjin/Radius-install/raw/master/radiusd.conf -O /etc/raddb/radiusd.conf
+    wget https://github.com/glzjin/Radius-install/raw/master/default -O /etc/raddb/sites-enabled/default
+    wget https://github.com/glzjin/Radius-install/raw/master/dialup.conf -O /etc/raddb/sql/mysql/dialup.conf
+    wget https://github.com/glzjin/Radius-install/raw/master/dictionary -O /etc/raddb/dictionary
+    wget https://github.com/glzjin/Radius-install/raw/master/counter.conf -O /etc/raddb/sql/mysql/counter.conf
 Radius 配置完成，
 
 service radiusd start && chkconfig radiusd on
 12.然后让我们回到 ss-panel 的配置上来，
-cd /home/wwwroot/ss.panel
-
-php composer.phar install
-
-cp config/.config.php.example config/.config.php
-
-nano config/.config.php
+    cd /home/wwwroot/ss.panel
+    php composer.phar install
+    cp config/.config.php.example config/.config.php
+    vim config/.config.php
 进行相应的配置
 
 都有中文，根据提示来就行了
 
 13.配置完了，就来创建管理员。不过这个管理的话，不会自动同步到 radius ，需要在网站上注册的才可以。
 
-php -n xcat createAdmin
+    php -n xcat createAdmin
 14.然后就是来同步一下用户。
-php xcat syncusers
+    php xcat syncusers
 15.然后 crontab -e ，添加以下六段。
-30 22 * * * php /home/wwwroot/ss.panel/xcat sendDiaryMail
-*/1 * * * * php /home/wwwroot/ss.panel/xcat synclogin
-*/1 * * * * php /home/wwwroot/ss.panel/xcat syncvpn
-0 0 * * * php -n /home/wwwroot/ss.panel/xcat dailyjob
-*/1 * * * * php /home/wwwroot/ss.panel/xcat checkjob    
-*/1 * * * * php -n /home/wwwroot/ss.panel/xcat syncnas
+    30 22 * * * php /home/wwwroot/ss.panel/xcat sendDiaryMail
+    */1 * * * * php /home/wwwroot/ss.panel/xcat synclogin
+    */1 * * * * php /home/wwwroot/ss.panel/xcat syncvpn
+    0 0 * * * php -n /home/wwwroot/ss.panel/xcat dailyjob
+    */1 * * * * php /home/wwwroot/ss.panel/xcat checkjob    
+    */1 * * * * php -n /home/wwwroot/ss.panel/xcat syncnas
 安装到此结束。P
 注意
 
