@@ -39,8 +39,10 @@ Ubuntu 下的安装可以看看这个https://github.com/ACBingo/ss-panel-v3-mod/
         try_files $uri $uri/ /index.php$is_args$args;
     }
 同时，root那一行改为
+
     root /home/wwwroot/ss.panel/public;  
 然后就是下载程序代码。
+
     cd /home/wwwroot/ss.panel
     sudo apt-get install git -y
     git clone https://github.com/glzjin/ss-panel-v3-mod.git tmp -b new_master && mv tmp/.git . && rm -rf tmp && git reset --hard
@@ -48,12 +50,14 @@ Ubuntu 下的安装可以看看这个https://github.com/ACBingo/ss-panel-v3-mod/
     chmod -R 777 *
     chown -R www:www storage
 修改完了之后，到网站目录下进行一些修改。
+
     cd /home/wwwroot/ss.panel/  
     chattr -i .user.ini  
     mv .user.ini public  
     cd public  
     chattr +i .user.ini  
 OK，重启一下 nginx
+
     service nginx restart  
 好，这个暂时到这里，我们待会再回来进行配置。
 7.这一步现在已经不需要。
