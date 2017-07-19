@@ -15,10 +15,10 @@ Ubuntu 下的安装可以看看这个https://github.com/ACBingo/ss-panel-v3-mod/
 
 1.首先通过 SSH 连接到远程服务器，安装 lnmp 一键包。
 
-wget http://soft.vpser.net/lnmp/lnmp1.2-full.tar.gz
-tar xvzf lnmp1.2-full.tar.gz
-cd lnmp1.2-full
-./install.sh
+    wget http://soft.vpser.net/lnmp/lnmp1.2-full.tar.gz
+    tar xvzf lnmp1.2-full.tar.gz
+    cd lnmp1.2-full
+    ./install.sh
 2.请根据你的需求选择好安装组件，推荐如下
 记得自己设定的 Mysql 数据库 root 密码哦。
 
