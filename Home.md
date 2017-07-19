@@ -89,6 +89,7 @@ OK，然后我们再对这个数据库创建一个用户，用于 ss-panel 通�
 找到readclients一行，设为yes并去掉注释符号#
 
 然后下面是几个文件的覆盖
+
     wget https://github.com/glzjin/Radius-install/raw/master/radiusd.conf -O /etc/raddb/radiusd.conf
     wget https://github.com/glzjin/Radius-install/raw/master/default -O /etc/raddb/sites-enabled/default
     wget https://github.com/glzjin/Radius-install/raw/master/dialup.conf -O /etc/raddb/sql/mysql/dialup.conf
@@ -98,6 +99,7 @@ Radius 配置完成，
 
 service radiusd start && chkconfig radiusd on
 12.然后让我们回到 ss-panel 的配置上来，
+
     cd /home/wwwroot/ss.panel
     php composer.phar install
     cp config/.config.php.example config/.config.php
@@ -110,8 +112,10 @@ service radiusd start && chkconfig radiusd on
 
     php -n xcat createAdmin
 14.然后就是来同步一下用户。
+
     php xcat syncusers
 15.然后 crontab -e ，添加以下六段。
+
     30 22 * * * php /home/wwwroot/ss.panel/xcat sendDiaryMail
     */1 * * * * php /home/wwwroot/ss.panel/xcat synclogin
     */1 * * * * php /home/wwwroot/ss.panel/xcat syncvpn
