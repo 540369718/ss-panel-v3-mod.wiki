@@ -80,6 +80,7 @@ OK，然后我们再对这个数据库创建一个用户，用于 ss-panel 通�
 
 然后我们再给 ss-panel 整个用户和数据库。
 导入 sql 目录下的 glzjin_all.sql
+https://github.com/540369718/ss-panel-v3-mod/blob/new_master/sql/glzjin_all.sql
 导入完成，数据库这里就差不多了。
 
 11.不使用VPN的话，可以不进行这一步了，回到 SSH，继续设置 Radius 。
